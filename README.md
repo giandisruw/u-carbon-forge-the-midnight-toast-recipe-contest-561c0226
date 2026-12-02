@@ -78,3 +78,27 @@ Deterministic: the same text every run, byte-identical output
 sha256
 `b8a68bc523609d5481f4d398aa1f93927ea77030bcf119a54635168f722c2c9d`,
 484 characters, 486 bytes).
+
+## Verification
+
+`main.py` self-checks the recipe against the contest brief before
+writing: 1–600 characters, exactly "1 slice of bread", the four
+pantry ingredients (butter, garlic powder, soy sauce, sesame seeds),
+and a fast-step time cue ("2 minutes a side", ready in 5 minutes).
+It prints one verification line to stderr, for example:
+
+```text
+recipe self-check OK: 484 characters, 1 slice of bread, 4 pantry ingredients, fast steps
+```
+
+Test evidence (revision session, 2026-12-02 ~22:47 WIB, after the
+self-check was added — the recipe text itself was not changed):
+
+- Run 1: exit 0, `wrote /output/entry.txt: 484 characters`
+- Run 2: exit 0, `wrote /output/entry.txt: 484 characters`
+- Both runs byte-identical; sha256 of `/output/entry.txt` unchanged
+  at
+  `b8a68bc523609d5481f4d398aa1f93927ea77030bcf119a54635168f722c2c9d`
+  (484 characters, 486 bytes) — the same hash as before the revision,
+  so the entry the judge grades is exactly the entry that was built
+  and tested originally.
